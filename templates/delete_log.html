@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lịch sử xóa người dùng</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Nhúng banner -->
+    {% include 'header.html' %}
+
+    <div class="container">
+      <h2>🗑️ LỊCH SỬ XÓA NGƯỜI DÙNG</h2>
+
+      <table id="deleteLogTable">
+        <thead>
+          <tr>
+            <!-- Đã xoá cột checkbox -->
+            <th>MSSV</th>
+            <th>Số tủ</th>
+            <th>Thời điểm xóa</th>
+            <th>Lý do</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="log-table-body"></tbody>
+      </table>
+
+      <div class="bottom-buttons">
+        <button class="btn-primary" onclick="window.location.href='/'">
+          ⬅️ Quay lại
+        </button>
+        <button class="exit" onclick="deleteAllRows()">🗑️ Xóa toàn bộ</button>
+      </div>
+    </div>
+
+    <script>
+      let deleteData = [];
+
+      function formatDate(isoString) {
+        const [date, time] = isoString.split(" ");
+        const [year, month, day] = date.split("-");
+        return `${day}/${month}/${year} ${time}`;
+      }
+
+      // Tải dữ liệu từ server
+      fetch("/api/delete_log")
+        .then((res) => res.json())
+        .then((data) => {
+          deleteData = data;
+          const tbody = document.getElementById("log-table-body");
+          tbody.innerHTML = "";
+
+          data.forEach((row) => {
+            const formattedTime = formatDate(row.time);
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td>${row.mssv}</td>
+              <td>${row.locker}</td>
+              <td>${formattedTime}</td>
+              <td>${row.reason}</td>
+              <td>
+                <button onclick="deleteSingleRow(${row.id})"
+                  style="background-color: red; color: white; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer;">
+                  Xoá
+                </button>
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        });
+
+      // Xóa 1 dòng
+      function deleteSingleRow(id) {
+        if (confirm("Bạn có chắc muốn xóa dòng này?")) {
+          fetch("/api/delete_log/delete_one", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id }),
+          }).then(() => location.reload());
+        }
+      }
+
+      // Xóa toàn bộ
+      function deleteAllRows() {
+        if (deleteData.length === 0) {
+          alert("Không có dòng nào để xóa.");
+          return;
+        }
+
+        if (!confirm("Bạn có chắc chắn muốn xóa toàn bộ dữ liệu?")) return;
+
+        const ids = deleteData.map((item) => item.id);
+        fetch("/api/delete_log/delete_many", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ids }),
+        }).then(() => location.reload());
+      }
+    </script>
+  </body>
+</html>

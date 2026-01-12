@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hệ Thống Quản Lý Tủ Đồ - Admin</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- BANNER ĐẦU TRANG -->
+    <div class="banner">
+      <div class="logo-left-wrapper">
+        <img
+          src="{{ url_for('static', filename='images/logo_truong.png') }}"
+          class="logo logo-left"
+          alt="Logo trường"
+        />
+      </div>
+
+      <div class="banner-text">
+        <h2>TRƯỜNG ĐẠI HỌC SƯ PHẠM KỸ THUẬT TP. HỒ CHÍ MINH</h2>
+        <h3>KHOA CƠ KHÍ CHẾ TẠO MÁY</h3>
+        <h4 class="not-italic">FACULTY OF MECHANICAL ENGINEERING</h4>
+      </div>
+
+      <div class="logo-right-wrapper">
+        <img
+          src="{{ url_for('static', filename='images/logo_khoa.png') }}"
+          class="logo logo-right"
+          alt="Logo khoa"
+        />
+      </div>
+    </div>
+
+    <!-- GIAO DIỆN CHÍNH -->
+    <div class="container">
+      <h1>🔐 HỆ THỐNG QUẢN LÝ TỦ ĐỒ</h1>
+
+      <div class="button-grid">
+        <button class="wide" onclick="navigateTo('/user_manager')">
+          👤 Quản lý người dùng
+        </button>
+        <button class="wide" onclick="navigateTo('/locker_history')">
+          📄 Lịch sử mở tủ
+        </button>
+        <button class="wide" onclick="navigateTo('/locker_status')">
+          ⚙️ Trạng thái tủ
+        </button>
+        <button class="wide" onclick="navigateTo('/delete_log')">
+          🗑️ Lịch sử xóa
+        </button>
+        <button class="wide" onclick="navigateTo('/change_password')">
+          🔑 Đổi mật khẩu Admin
+        </button>
+        <button class="wide" id="export-data-btn">📁 Xuất dữ liệu</button>
+      </div>
+    </div>
+
+    <script>
+      function navigateTo(page) {
+        window.location.href = page;
+      }
+    </script>
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lịch sử mở tủ</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Nhúng phần banner đầu trang -->
+    {% include 'header.html' %}
+
+    <div class="container">
+      <h2 id="historyTitle">📄 Lịch sử mở tủ</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>MSSV</th>
+            <th>Thời gian mở</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          <!-- Dữ liệu sẽ được thêm bằng JavaScript -->
+        </tbody>
+      </table>
+
+      <div class="bottom-buttons">
+        <button onclick="window.location.href='/locker_history'">
+          ⬅️ Quay lại chọn tủ
+        </button>
+        <button class="exit" onclick="deleteLockerHistory()">
+          🗑 Xoá toàn bộ
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const tuSo = params.get("tu");
+
+      const title = document.getElementById("historyTitle");
+      if (tuSo) {
+        title.innerText = `📄 Lịch sử mở tủ ${tuSo}`;
+        fetch(`/api/locker_history/${tuSo}`)
+          .then((res) => res.json())
+          .then((data) => {
+            const tbody = document.getElementById("historyBody");
+            tbody.innerHTML = "";
+
+            if (data.length === 0) {
+              const row = document.createElement("tr");
+              row.innerHTML = `<td colspan="3">Không có dữ liệu lịch sử</td>`;
+              tbody.appendChild(row);
+            } else {
+              data.forEach((entry) => {
+                const formattedTime = formatDate(entry.access_time);
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                  <td>${entry.mssv}</td>
+                  <td>${formattedTime}</td>
+                  <td>
+                    <button onclick="deleteOneHistory(${entry.id})" style="background-color: red; color: white; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer;">
+                      Xoá
+                    </button>
+                  </td>
+                `;
+                tbody.appendChild(row);
+              });
+            }
+          })
+          .catch((err) => {
+            console.error("Lỗi khi tải dữ liệu:", err);
+            alert("❌ Không thể tải dữ liệu từ server!");
+          });
+      } else {
+        title.innerText = "📄 Lịch sử mở tủ (không xác định)";
+      }
+
+      function formatDate(isoString) {
+        const [date, time] = isoString.split(" ");
+        const [year, month, day] = date.split("-");
+        return `${day}/${month}/${year} ${time}`;
+      }
+
+      function deleteLockerHistory() {
+        if (!tuSo) {
+          alert("⚠️ Không xác định được tủ để xoá.");
+          return;
+        }
+
+        if (!confirm(`Bạn có chắc muốn xoá toàn bộ lịch sử tủ ${tuSo}?`))
+          return;
+
+        fetch(`/api/locker_history/${tuSo}`, {
+          method: "DELETE",
+        })
+          .then((res) => {
+            if (res.ok) {
+              alert("🗑️ Đã xoá lịch sử thành công!");
+              location.reload();
+            } else {
+              alert("❌ Xoá lịch sử thất bại.");
+            }
+          })
+          .catch(() => {
+            alert("❌ Lỗi khi gọi API xoá.");
+          });
+      }
+
+      function deleteOneHistory(id) {
+        if (!confirm("Bạn có chắc muốn xoá dòng lịch sử này?")) return;
+
+        fetch(`/api/locker_history_entry/${id}`, {
+          method: "DELETE",
+        })
+          .then((res) => {
+            if (res.ok) {
+              alert("Đã xoá 1 dòng lịch sử!");
+              location.reload();
+            } else {
+              alert("❌ Không xoá được dòng này.");
+            }
+          })
+          .catch(() => {
+            alert("❌ Lỗi khi gọi API xoá dòng.");
+          });
+      }
+    </script>
+  </body>
+</html>

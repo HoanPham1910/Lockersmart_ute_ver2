@@ -1,0 +1,82 @@
+/* ---------- TOÀN APP ---------- */
+QWidget {
+    font-family: "Segoe UI", sans-serif;
+    font-size: 15px;
+    background-color:#fff3e0;
+    color: #111111;
+}
+
+/* ---------- LABEL ---------- */
+QLabel {
+    font-weight: bold;
+    color: #111111;
+}
+
+/* ---------- INPUT TEXT ---------- */
+QLineEdit {
+    background-color: white;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 16px;
+    color: #111;
+}
+
+/* ---------- BUTTON MẶC ĐỊNH ---------- */
+QPushButton {
+    background-color: #007BFF;  /* Default: màu xanh người dùng */
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 10px;
+    min-width: 140px;
+    min-height: 45px;
+    text-align: center;
+}
+
+QPushButton:hover {
+    background-color: #0056b3;
+}
+
+QPushButton:pressed {
+    background-color: #003f7f;
+}
+
+/* ---------- BUTTON ADMIN ---------- */
+QPushButton#adminButton {
+    background-color: #E91E63;
+}
+
+QPushButton#adminButton:hover {
+    background-color: #c2185b;
+}
+
+QPushButton#adminButton:pressed {
+    background-color: #880e4f;
+}
+
+/* ---------- BUTTON TIẾP THEO & QUAY LẠI ---------- */
+QPushButton#secondaryButton {
+    background-color: #6c757d;
+}
+
+QPushButton#secondaryButton:hover {
+    background-color: #5a6268;
+}
+
+QPushButton#secondaryButton:pressed {
+    background-color: #444b50;
+}
+
+/* ---------- STATUS LABEL (OTP) ---------- */
+QLabel[styleSheet*="color: green"] {
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+QLabel[styleSheet*="color: red"] {
+    font-weight: bold;
+    color: #c62828;
+}

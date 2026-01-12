@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quản Lý Người Dùng</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Nhúng phần banner -->
+    {% include 'header.html' ignore missing %}
+
+    <!-- Nội dung chính -->
+    <div class="container">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Nhập từ khoá tìm kiếm..."
+      />
+      <button onclick="searchUser()">🔍 Tìm kiếm</button>
+
+      <!-- Thông báo kết quả tìm kiếm -->
+      <div id="searchMessage" style="margin: 10px 0; font-weight: bold"></div>
+
+      <table id="userTable">
+        <thead>
+          <tr>
+            <th>MSSV</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>RFID UID</th>
+            <th>Vân tay</th>
+            <th>Tủ</th>
+            <th>Thời gian</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Dữ liệu sẽ được chèn bằng JavaScript -->
+        </tbody>
+      </table>
+
+      <div class="bottom-buttons">
+        <button class="exit" onclick="deleteSelectedUser()">❌ Xoá</button>
+        <button onclick="window.location.href='/'">⬅️ Quay lại</button>
+      </div>
+    </div>
+
+    <!-- Gắn logic xử lý dữ liệu -->
+    <script src="{{ url_for('static', filename='main.js') }}?v=2"></script>
+  </body>
+</html>

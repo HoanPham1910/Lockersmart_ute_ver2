@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Trạng Thái Tủ</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Nhúng phần banner -->
+    {% include 'header.html' %}
+
+    <div class="container">
+      <h2>📦 TRẠNG THÁI TỦ</h2>
+      <table id="lockerTable">
+        <thead>
+          <tr>
+            <th>Tủ</th>
+            <th>Trạng thái</th>
+            <th>Gán cho MSSV</th>
+            <th>Cập nhật cuối</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Dữ liệu sẽ được thêm bằng JavaScript -->
+        </tbody>
+      </table>
+
+      <div class="bottom-buttons">
+        <button onclick="window.location.href='/'">⬅️ Quay lại</button>
+      </div>
+    </div>
+
+    <script>
+      // Hàm định dạng ngày theo dd/mm/yyyy HH:MM:SS
+      function formatDateTime(datetimeStr) {
+        if (!datetimeStr || datetimeStr === "None") return "None";
+        try {
+          const [date, time] = datetimeStr.split(" ");
+          const [year, month, day] = date.split("-");
+          return `${day}/${month}/${year} ${time}`;
+        } catch (e) {
+          return "None";
+        }
+      }
+
+      window.onload = function () {
+        fetch("/api/locker_status")
+          .then((res) => res.json())
+          .then((data) => {
+            const tbody = document.querySelector("#lockerTable tbody");
+            tbody.innerHTML = "";
+
+            if (data.length === 0) {
+              const row = document.createElement("tr");
+              row.innerHTML = `<td colspan="4">Không có dữ liệu trạng thái tủ.</td>`;
+              tbody.appendChild(row);
+            } else {
+              data.forEach((locker) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                  <td>${locker.locker_id}</td>
+                  <td>${locker.status}</td>
+                  <td>${locker.assigned_to || "None"}</td>
+                  <td>${formatDateTime(locker.last_update)}</td>
+                `;
+                tbody.appendChild(row);
+              });
+            }
+          })
+          .catch((err) => {
+            console.error("Lỗi khi tải trạng thái tủ:", err);
+            alert("❌ Không thể tải dữ liệu trạng thái tủ từ server.");
+          });
+      };
+    </script>
+  </body>
+</html>

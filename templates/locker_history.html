@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lịch sử mở tủ</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Nhúng phần banner đầu trang -->
+    {% include 'header.html' %}
+
+    <div class="container">
+      <h2>📦 CHỌN TỦ ĐỂ XEM LỊCH SỬ</h2>
+      <div class="locker-grid history">
+        <!-- 15 nút -->
+        <button onclick="viewHistory(1)">Tủ 1</button>
+        <button onclick="viewHistory(2)">Tủ 2</button>
+        <button onclick="viewHistory(3)">Tủ 3</button>
+        <button onclick="viewHistory(4)">Tủ 4</button>
+        <button onclick="viewHistory(5)">Tủ 5</button>
+        <button onclick="viewHistory(6)">Tủ 6</button>
+        <button onclick="viewHistory(7)">Tủ 7</button>
+        <button onclick="viewHistory(8)">Tủ 8</button>
+        <button onclick="viewHistory(9)">Tủ 9</button>
+        <button onclick="viewHistory(10)">Tủ 10</button>
+        <button onclick="viewHistory(11)">Tủ 11</button>
+        <button onclick="viewHistory(12)">Tủ 12</button>
+        <button onclick="viewHistory(13)">Tủ 13</button>
+        <button onclick="viewHistory(14)">Tủ 14</button>
+        <button onclick="viewHistory(15)">Tủ 15</button>
+      </div>
+
+      <div class="bottom-buttons">
+        <button onclick="window.location.href='/'">⬅️ Quay lại</button>
+      </div>
+    </div>
+
+    <script>
+      function viewHistory(lockerNumber) {
+        // Điều hướng đến trang chi tiết với tham số ?tu=...
+        window.location.href = `/locker_history_view?tu=${lockerNumber}`;
+      }
+    </script>
+  </body>
+</html>
